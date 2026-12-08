@@ -1,23 +1,41 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recognising images from source text</title>
-  <meta name="description" content="Seven correctly answered source-only questions: inspect the complete text beside the rendered image.">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <header class="masthead"><a class="brand" href="#top">Blind Render Bench <span>/ Examples</span></a><a href="/blog/llms-see-through-text/">Setup and results</a></header>
-  <div class="layout" id="top">
-    <aside><div class="nav-label">SOURCE-ONLY SUCCESSES</div><nav id="navigation" aria-label="Examples"></nav><div class="run-note">gpt-6.1-sol<br>Medium reasoning<br>No image input</div></aside>
-    <main>
-      <section class="intro"><p class="eyebrow">TEXT INPUT · CORRECT VISUAL ANSWERS</p><h1>What the model read.<br>What the file renders.</h1><p>Seven selected questions answered correctly from source text alone. The complete source is on the left; its render is on the right.</p><p class="scope">The model received the question and answer options. It could read the source, but could not run a renderer or decoder. Correct answers do not establish an internal visual image.</p></section>
-      <div class="controls"><span>Source text</span><label for="font-size">Font <output id="font-value" for="font-size">11 px</output></label><input id="font-size" type="range" min="9" max="16" value="11" aria-label="Source font size"><label class="wrap-label"><input type="checkbox" id="wrap" checked> Wrap lines</label><span class="scroll-note">Scroll inside each text panel to read the full source.</span></div>
+---
+layout: default
+title: "Source gallery · LLMs see through text"
+description: "Seven questions answered correctly from source text alone: the complete source beside its render."
+wide: true
+stylesheet: /blog/llms-see-through-text/gallery/style.css
+---
+<article class="post source-gallery">
+  <header class="post-header">
+    <p class="eyebrow"><a href="{{ '/' | relative_url }}">Philipp Reinhardt</a> <span aria-hidden="true">/</span> <a href="{{ '/#blog' | relative_url }}">Blog</a> <span aria-hidden="true">/</span> <a href="{{ '/blog/llms-see-through-text/' | relative_url }}">LLMs see through text</a> <span aria-hidden="true">/</span> Gallery</p>
+    <h1>Source gallery</h1>
+    <p class="post-description">Seven questions answered correctly from source text alone. Each example shows the complete text the model read beside the image that text renders to.</p>
+  </header>
+
+  <div class="gallery-layout" id="top">
+    <aside class="gallery-aside">
+      <p class="gallery-aside-label">Examples</p>
+      <nav id="navigation" aria-label="Examples"></nav>
+      <p class="gallery-run">GPT-6.1-sol, medium reasoning, no image input.</p>
+    </aside>
+
+    <div class="gallery-main">
+      <p class="gallery-scope">The model received the question and answer options. It could read the source, but could not run a renderer or decoder. Correct answers do not establish an internal visual image.</p>
+
+      <div class="gallery-controls">
+        <span>Source text</span>
+        <label for="font-size">Font size <output id="font-value" for="font-size">11 px</output></label>
+        <input id="font-size" type="range" min="9" max="16" value="11" aria-label="Source font size">
+        <label class="wrap-label"><input type="checkbox" id="wrap" checked> Wrap lines</label>
+        <span class="scroll-note">Scroll inside each text panel to read the full source.</span>
+      </div>
+
       <div id="examples" aria-live="polite"><p class="loading">Loading complete inputs…</p></div>
-      <footer>Answers are checked against fixed benchmark keys. These are selected successes from a dataset of 200 questions. Source lengths are characters, not tokens. Asset credits and all answer options are included with each example.</footer>
-    </main>
+
+      <p class="gallery-notes">Answers are checked against fixed answer keys. These are selected successes from the dataset of 200 questions described in the <a href="{{ '/blog/llms-see-through-text/' | relative_url }}">article</a>. Source lengths are characters, not tokens. Asset credits and all answer options are included with each example.</p>
+    </div>
   </div>
-</body>
-</html>
+
+  <nav class="post-footer" aria-label="Blog navigation"><a href="{{ '/blog/llms-see-through-text/' | relative_url }}">Back to the article</a></nav>
+</article>
+<script src="{{ '/blog/llms-see-through-text/gallery/app.js' | relative_url }}" defer></script>
