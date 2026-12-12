@@ -1,0 +1,22 @@
+<figure class="chat-figure">
+<section class="chat-terminal theme-{{ include.theme }}" data-column="{{ include.column }}" data-avatar="{{ include.avatar }}" aria-label="{{ include.bot }}: Qwen3-1.7B with one latent clamped">
+  <header class="chat-header">
+    <span class="chat-avatar" aria-hidden="true">{{ include.avatar }}</span>
+    <span class="chat-title"><strong>{{ include.bot }}</strong><span class="chat-meta" data-meta>Qwen3-1.7B</span></span>
+    <span class="chat-status" aria-hidden="true">online</span>
+  </header>
+  <div class="chat-log" data-log aria-live="polite">
+    <p class="chat-empty">{{ include.greeting }}</p>
+  </div>
+  <div class="chat-suggestions" data-suggestions></div>
+  <form class="chat-input" data-form autocomplete="off">
+    <label class="chat-field">
+      <span class="visually-hidden">Message {{ include.bot }}</span>
+      <span class="chat-ghost" data-ghost aria-hidden="true"></span>
+      <input type="text" data-input placeholder="Message {{ include.bot }}" spellcheck="false">
+    </label>
+    <button type="submit" class="chat-send" aria-label="Send">&#10148;</button>
+  </form>
+</section>
+<figcaption>{{ include.caption }}</figcaption>
+</figure>

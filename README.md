@@ -41,11 +41,26 @@ Put SVGs and raster images in `assets/images/`. Use descriptive alt text;
 HTML `<figure>` / `<figcaption>` also works for captions. Resize large raster
 images before adding them. Tables, fenced code, and ordinary Markdown work.
 
-Keep unfinished posts in `_drafts/`; they are excluded from production. The
-included `example.md` demonstrates the supported formats. Move a finished draft
+Keep unfinished posts in `_drafts/`; they are excluded from production. Move a finished draft
 to `_posts/` and add the date to its filename to publish. Posts are listed on
 the home page, newest first. Future-dated posts are not shown until a build runs
 after their date.
+
+## Post thumbnails
+
+Each post on the home page has a 256×256 thumbnail generated from its text:
+the SHA-256 of the post body is the first row of the grid, and the cellular
+automaton rule 110 grows the remaining rows. Entries in
+`_data/publications.json` (work published elsewhere) are seeded from their
+title and URL. After adding or editing a post or publication, regenerate and
+commit the images:
+
+```sh
+python3 scripts/thumbnails.py            # add --drafts to preview drafts too
+```
+
+Images are written to `assets/thumbnails/<slug>.png` (publications:
+`<id>.png`). An entry without one is listed without a thumbnail.
 
 ## Preview locally
 

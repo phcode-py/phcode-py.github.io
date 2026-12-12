@@ -1,0 +1,33 @@
+[
+  {
+    "id": "seldon-vgi-bench",
+    "title": "VGI-Bench: A Holistic Benchmark for Video General Intelligence",
+    "url": "https://www.seldon.global/blog/vgi-bench",
+    "date": "2026-08-05",
+    "description": "550 human-curated questions across twelve visual and audio-visual skills, built so models cannot rely on language priors or single frames.",
+    "seldon": true
+  },
+  {
+    "id": "seldon-hard-times",
+    "title": "Hard Times: A Step Toward Closing the Multimodal Data Gap",
+    "url": "https://www.seldon.global/blog/hard-times",
+    "date": "2026-06-04",
+    "description": "A long-video benchmark that checks whether models ground their answers in visual and audio evidence across time.",
+    "seldon": true
+  },
+  {
+    "id": "bachelor-thesis",
+    "title": "Abelian Extensions of Local Fields using Lubin-Tate Theory",
+    "url": "/assets/papers/reinhardt-bachelor-thesis.pdf",
+    "date": "2026-06-27",
+    "description": "Bachelor thesis, ETH Zürich, advised by Prof. Zerbes. Proves the main theorems of local class field theory using Lubin–Tate formal groups."
+  },
+  {
+    "id": "sinti-und-roma",
+    "title": "Sinti* und Roma* – Zugänge der Politischen Bildung",
+    "url": "https://www.wochenschau-verlag.de/Sinti-und-Roma/41632",
+    "date": "2026-01-01",
+    "description": "Classroom materials, teaching criteria and background on the history and present of Sinti and Roma, written mostly by members of the community, for schools and adult education. Co-author; Wochenschau Verlag.",
+    "date_label": "2026"
+  }
+]

@@ -3,21 +3,58 @@ layout: default
 ---
 <section class="intro" aria-labelledby="name">
   <h1 id="name">Philipp Reinhardt</h1>
+  <p class="contact"><a href="mailto:philipp@logopolis.de">Email</a><span aria-hidden="true">·</span><a href="https://github.com/phcode-py" rel="me">GitHub</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/philipp-reinhardt-57aa40296/" rel="me">LinkedIn</a></p>
 </section>
 <section class="home-section" id="about" aria-labelledby="about-title">
   <h2 id="about-title">About</h2>
   <div class="section-content prose">{% capture about %}{% include about.md %}{% endcapture %}{{ about | markdownify }}</div>
 </section>
+<section class="home-section" id="cv" aria-labelledby="cv-title">
+  <h2 id="cv-title">CV</h2>
+  <ul class="cv-list">
+    <li><span class="cv-dates">Apr 2026 – Dec 2026</span><span>Founding Researcher, Seldon Technologies</span></li>
+    <li><span class="cv-dates">Feb 2025 – Jun 2026</span><span>Teaching assistant, ETH Zürich: Linear Algebra I &amp; II, Galois Theory</span></li>
+    <li><span class="cv-dates">Sep 2023 – Jul 2026</span><span>Bachelor in Mathematics, ETH Zürich</span></li>
+  </ul>
+</section>
 <section class="home-section" id="blog" aria-labelledby="blog-title">
-  <h2 id="blog-title">Blog</h2>
+  <h2 id="blog-title">Blog and publications</h2>
   <div class="section-content">
-    {% if site.posts.size > 0 %}
+    {% comment %}
+      Posts and work published elsewhere (_data/publications.json) share one list,
+      newest first. Undated entries sort last.
+    {% endcomment %}
+    {% assign keys = "" | split: "" %}
+    {% for post in site.posts %}{% capture key %}{{ post.date | date: "%Y-%m-%d" }}|post|{{ forloop.index0 }}{% endcapture %}{% assign keys = keys | push: key %}{% endfor %}
+    {% for pub in site.data.publications %}{% capture key %}{% if pub.date != "" %}{{ pub.date }}{% else %}0000-00-00{% endif %}|pub|{{ forloop.index0 }}{% endcapture %}{% assign keys = keys | push: key %}{% endfor %}
+    {% assign keys = keys | sort | reverse %}
+    {% if keys.size > 0 %}
     <ol class="post-list">
-      {% for post in site.posts %}
-      <li>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      {% for key in keys %}
+      {% assign parts = key | split: "|" %}
+      {% assign i = parts[2] | plus: 0 %}
+      {% if parts[1] == "post" %}
+        {% assign item = site.posts[i] %}
+        {% assign href = item.url | relative_url %}
+        {% assign slug = item.slug %}
+        {% capture date_iso %}{{ item.date | date: "%Y-%m-%d" }}{% endcapture %}
+        {% capture date_text %}{{ item.date | date: "%d %b %Y" }}{% endcapture %}
+      {% else %}
+        {% assign item = site.data.publications[i] %}
+        {% assign href = item.url %}
+        {% assign slug = item.id %}
+        {% assign date_iso = item.date %}
+        {% if item.date_label %}{% assign date_text = item.date_label %}{% elsif item.date != "" %}{% capture date_text %}{{ item.date | date: "%d %b %Y" }}{% endcapture %}{% else %}{% assign date_text = "" %}{% endif %}
+      {% endif %}
+      {% assign thumb_path = '/assets/thumbnails/' | append: slug | append: '.png' %}
+      {% assign thumb = site.static_files | where: "path", thumb_path | first %}
+      <li{% if thumb %} class="has-thumb"{% endif %}>
+        {% if thumb %}{% if href != "" %}<a class="post-thumb" href="{{ href }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb_path | relative_url }}" alt="" width="256" height="256"></a>{% else %}<span class="post-thumb" aria-hidden="true"><img src="{{ thumb_path | relative_url }}" alt="" width="256" height="256"></span>{% endif %}{% endif %}
+        <div>
+          {% if date_text != "" or item.seldon %}<p class="post-meta">{% if date_text != "" %}<time datetime="{{ date_iso }}">{{ date_text }}</time>{% endif %}{% if item.seldon %}<span class="post-tag">@seldon</span>{% endif %}</p>{% endif %}
+          <h3>{% if href != "" %}<a href="{{ href }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h3>
+          {% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+        </div>
       </li>
       {% endfor %}
     </ol>

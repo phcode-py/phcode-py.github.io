@@ -1,0 +1,10 @@
+<figure class="token-figure token-{{ include.theme }}" data-latent="{{ include.latent }}">
+  <div class="token-head">
+    <strong>Latent {{ include.latent }}</strong>
+    <span class="token-count" data-count></span>
+    <span class="token-sort">Order: <button type="button" data-sort="desc" aria-pressed="true">strongest first</button> · <button type="button" data-sort="asc" aria-pressed="false">weakest first</button></span>
+  </div>
+  <div class="token-profile" data-profile hidden></div>
+  <div class="token-scroll" data-rows tabindex="0" aria-label="Texts with the tokens on which latent {{ include.latent }} fires highlighted"></div>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>
